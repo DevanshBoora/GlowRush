@@ -1,0 +1,447 @@
+.drawing-canvas-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Canvas Header */
+.canvas-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background: var(--bg-card);
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  border-radius: 8px 8px 0 0;
+  backdrop-filter: blur(10px);
+}
+
+.prompt-display {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.prompt-label {
+  font-family: var(--font-primary);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.prompt-text {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--neon-cyan);
+  text-shadow: var(--glow-soft);
+}
+
+.timer-display {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: rgba(0, 255, 255, 0.1);
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  border-radius: 20px;
+  transition: all 0.3s ease;
+}
+
+.timer-warning {
+  background: rgba(255, 100, 100, 0.2);
+  border-color: rgba(255, 100, 100, 0.5);
+  animation: timerPulse 1s ease-in-out infinite;
+}
+
+@keyframes timerPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.timer-icon {
+  font-size: 1.2rem;
+}
+
+.timer-text {
+  font-family: var(--font-primary);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--neon-cyan);
+}
+
+.timer-warning .timer-text {
+  color: #ff6666;
+}
+
+/* Canvas Workspace - Fixed Layout */
+.canvas-workspace {
+  display: flex;
+  gap: 20px;
+  background: var(--bg-card);
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+  padding: 20px;
+  min-height: 460px;
+  backdrop-filter: blur(10px);
+  position: relative;
+}
+
+.canvas-container {
+  flex: 1;
+  position: relative;
+  background: #000;
+  border: 4px solid #fff;
+  border-radius: 15px;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 420px;
+}
+
+.drawing-canvas {
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+  display: block;
+  cursor: crosshair;
+  background: #ffffff;
+  border-radius: 10px;
+}
+
+.drawing-canvas.disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.canvas-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.overlay-message {
+  color: var(--neon-cyan);
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-align: center;
+  text-shadow: var(--glow-soft);
+}
+
+/* Canvas Controls - Fixed Positioning */
+.canvas-controls {
+  width: 160px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 10;
+}
+
+.tool-section {
+  background: #fff;
+  border: 3px solid #333;
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.color-section {
+  background: #fff;
+  border: 3px solid #333;
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.size-section {
+  background: #fff;
+  border: 3px solid #333;
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.action-section {
+  background: #fff;
+  border: 3px solid #333;
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.section-title {
+  font-family: 'Arial Narrow', 'Arial', sans-serif;
+  font-size: 0.55rem;
+  font-weight: 700;
+  color: #00ffff;
+  text-transform: uppercase;
+  letter-spacing: 0.1px;
+  margin: 0 0 5px 0;
+  text-align: center;
+  text-shadow: none;
+  white-space: nowrap;
+  overflow: visible;
+  line-height: 1;
+  font-stretch: condensed;
+}
+
+/* Tool Section - Three Tools Layout */
+.tool-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tool-btn {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px;
+  background: #f0f0f0;
+  border: 2px solid #333;
+  border-radius: 6px;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.5rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  font-family: 'Arial', sans-serif;
+  min-height: 24px;
+}
+
+.tool-btn:hover {
+  background: #e0e0e0;
+  transform: translateY(-1px);
+}
+
+.tool-btn.active {
+  background: #ffeb3b;
+  border-color: #333;
+  transform: translateY(-1px);
+}
+
+.tool-icon {
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+/* Color Section - 3x4 Grid Layout */
+.color-palette {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  justify-items: center;
+  padding: 2px;
+  box-sizing: border-box;
+}
+
+.color-btn {
+  width: 30px;
+  height: 30px;
+  border: 2px solid #333;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  box-sizing: border-box;
+}
+
+.color-btn:hover {
+  transform: scale(1.05);
+  border-color: #000;
+}
+
+.color-btn.active {
+  transform: scale(1.1);
+  border-color: #000;
+  box-shadow: 0 0 0 1px #fff, 0 0 0 3px #333;
+}
+
+/* Size Section - Fixed Containment */
+.size-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.size-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 4px 8px;
+  background: #f0f0f0;
+  border: 2px solid #333;
+  border-radius: 6px;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.65rem;
+  font-weight: 600;
+  font-family: 'Arial', sans-serif;
+  min-height: 24px;
+  box-sizing: border-box;
+}
+
+.size-btn:hover {
+  background: #e0e0e0;
+  transform: translateY(-1px);
+}
+
+.size-btn.active {
+  background: #00ffff;
+  color: #000;
+  transform: translateY(-1px);
+}
+
+.size-preview {
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+/* Action Section - Fixed Style */
+.clear-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 8px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-family: 'Arial', sans-serif;
+  background: #f0f0f0;
+  border: 2px solid #333;
+  border-radius: 8px;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+  min-height: 28px;
+}
+
+.clear-btn:hover {
+  background: #e0e0e0;
+  transform: translateY(-1px);
+}
+
+.clear-btn .btn-icon {
+  font-size: 0.7rem;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .canvas-workspace {
+    flex-direction: column;
+    padding: 15px;
+    gap: 15px;
+  }
+  
+  .canvas-controls {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px;
+    order: 1;
+  }
+  
+  .canvas-container {
+    order: 2;
+  }
+  
+  .tool-section,
+  .color-section,
+  .size-section,
+  .action-section {
+    flex: 1;
+    min-width: 200px;
+  }
+  
+  .drawing-canvas {
+    height: 300px;
+  }
+}
+
+@media (max-width: 768px) {
+  .canvas-workspace {
+    padding: 16px;
+  }
+  
+  .canvas-controls {
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .tool-section,
+  .color-section,
+  .size-section,
+  .action-section {
+    min-width: auto;
+  }
+  
+  .drawing-canvas {
+    height: 350px;
+  }
+  
+  .color-palette {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+  
+  .color-btn {
+    width: 35px;
+    height: 35px;
+  }
+  
+  .size-controls {
+    gap: 8px;
+  }
+  
+  .tool-btn {
+    padding: 12px 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .canvas-header {
+    padding: 12px 16px;
+  }
+  
+  .prompt-text {
+    font-size: 1rem;
+  }
+  
+  .timer-display {
+    padding: 6px 12px;
+  }
+  
+  .canvas-workspace {
+    padding: 12px;
+  }
+  
+  .canvas-container {
+    min-height: 300px;
+  }
+  
+  .tool-buttons {
+    flex-direction: column;
+  }
+  
+  .color-palette {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

@@ -1,0 +1,314 @@
+.glowbot-container {
+  position: fixed;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.glowbot-container * {
+  pointer-events: auto;
+}
+
+/* Positioning */
+.glowbot-container.bottom-right {
+  bottom: 30px;
+  right: 30px;
+}
+
+.glowbot-container.bottom-left {
+  bottom: 30px;
+  left: 30px;
+}
+
+.glowbot-container.top-right {
+  top: 30px;
+  right: 30px;
+}
+
+.glowbot-container.top-left {
+  top: 30px;
+  left: 30px;
+}
+
+/* Message Bubble */
+.message-bubble {
+  position: absolute;
+  bottom: 80px;
+  right: 0;
+  max-width: 300px;
+  min-width: 200px;
+  background: var(--bg-card);
+  border: 1px solid var(--neon-cyan);
+  border-radius: 16px;
+  padding: 16px 20px;
+  backdrop-filter: blur(10px);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    0 0 20px rgba(0, 255, 255, 0.2);
+  transform: translateY(20px) scale(0.9);
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.message-bubble.visible {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+.message-bubble.animating {
+  animation: messageGlow 0.6s ease-in-out;
+}
+
+@keyframes messageGlow {
+  0%, 100% { box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 0 20px rgba(0, 255, 255, 0.2); }
+  50% { box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 30px rgba(0, 255, 255, 0.4); }
+}
+
+.message-content {
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: var(--text-primary);
+  font-weight: 400;
+}
+
+.message-arrow {
+  position: absolute;
+  bottom: -8px;
+  right: 20px;
+  width: 16px;
+  height: 16px;
+  background: var(--bg-card);
+  border-right: 1px solid var(--neon-cyan);
+  border-bottom: 1px solid var(--neon-cyan);
+  transform: rotate(45deg);
+}
+
+/* GlowBot Avatar */
+.glowbot-avatar {
+  width: 60px;
+  height: 60px;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.glowbot-avatar:hover {
+  transform: scale(1.1);
+}
+
+.glowbot-avatar.pulsing {
+  animation: botPulse 1s ease-in-out;
+}
+
+@keyframes botPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+/* Bot Core */
+.bot-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  background: radial-gradient(circle, var(--neon-cyan), var(--electric-blue));
+  border-radius: 50%;
+  box-shadow: 
+    0 0 20px var(--neon-cyan),
+    inset 0 0 20px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  animation: coreGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes coreGlow {
+  from { box-shadow: 0 0 20px var(--neon-cyan), inset 0 0 20px rgba(0, 0, 0, 0.3); }
+  to { box-shadow: 0 0 30px var(--neon-cyan), 0 0 40px var(--neon-cyan), inset 0 0 20px rgba(0, 0, 0, 0.3); }
+}
+
+/* Bot Eyes */
+.bot-eye {
+  width: 6px;
+  height: 6px;
+  background: var(--bg-primary);
+  border-radius: 50%;
+  animation: eyeBlink 3s ease-in-out infinite;
+}
+
+.left-eye {
+  margin-right: 4px;
+}
+
+.right-eye {
+  margin-left: 4px;
+}
+
+@keyframes eyeBlink {
+  0%, 90%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+
+/* Bot Mouth */
+.bot-mouth {
+  width: 8px;
+  height: 2px;
+  background: var(--bg-primary);
+  border-radius: 2px;
+  margin-top: 2px;
+  animation: mouthTalk 2s ease-in-out infinite;
+}
+
+@keyframes mouthTalk {
+  0%, 100% { width: 8px; }
+  25% { width: 6px; }
+  50% { width: 10px; }
+  75% { width: 4px; }
+}
+
+/* Animated Rings */
+.bot-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--neon-cyan);
+  border-radius: 50%;
+  opacity: 0.6;
+}
+
+.ring-1 {
+  width: 50px;
+  height: 50px;
+  animation: ringPulse 2s ease-in-out infinite;
+}
+
+.ring-2 {
+  width: 55px;
+  height: 55px;
+  animation: ringPulse 2s ease-in-out infinite 0.3s;
+}
+
+.ring-3 {
+  width: 60px;
+  height: 60px;
+  animation: ringPulse 2s ease-in-out infinite 0.6s;
+}
+
+@keyframes ringPulse {
+  0%, 100% { 
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.6;
+  }
+  50% { 
+    transform: translate(-50%, -50%) scale(1.1);
+    opacity: 0.3;
+  }
+}
+
+/* Bot Particles */
+.bot-particles {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80px;
+  height: 80px;
+  pointer-events: none;
+}
+
+.bot-particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: var(--neon-cyan);
+  border-radius: 50%;
+  box-shadow: 0 0 6px var(--neon-cyan);
+}
+
+.particle-0 { top: 0; left: 50%; animation: particleFloat 3s ease-in-out infinite; }
+.particle-1 { top: 15%; right: 15%; animation: particleFloat 3s ease-in-out infinite 0.2s; }
+.particle-2 { top: 50%; right: 0; animation: particleFloat 3s ease-in-out infinite 0.4s; }
+.particle-3 { bottom: 15%; right: 15%; animation: particleFloat 3s ease-in-out infinite 0.6s; }
+.particle-4 { bottom: 0; left: 50%; animation: particleFloat 3s ease-in-out infinite 0.8s; }
+.particle-5 { bottom: 15%; left: 15%; animation: particleFloat 3s ease-in-out infinite 1s; }
+.particle-6 { top: 50%; left: 0; animation: particleFloat 3s ease-in-out infinite 1.2s; }
+.particle-7 { top: 15%; left: 15%; animation: particleFloat 3s ease-in-out infinite 1.4s; }
+
+@keyframes particleFloat {
+  0%, 100% { 
+    transform: translateY(0) scale(1);
+    opacity: 0.8;
+  }
+  50% { 
+    transform: translateY(-10px) scale(1.2);
+    opacity: 1;
+  }
+}
+
+/* Status Indicator */
+.bot-status {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 16px;
+  height: 16px;
+  background: var(--bg-primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--neon-green);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--neon-green);
+  animation: statusPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes statusPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .glowbot-container.bottom-right,
+  .glowbot-container.bottom-left {
+    bottom: 20px;
+  }
+  
+  .glowbot-container.bottom-right {
+    right: 20px;
+  }
+  
+  .glowbot-container.bottom-left {
+    left: 20px;
+  }
+  
+  .message-bubble {
+    max-width: 250px;
+    min-width: 180px;
+    padding: 12px 16px;
+  }
+  
+  .message-content {
+    font-size: 0.85rem;
+  }
+  
+  .glowbot-avatar {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .bot-core {
+    width: 35px;
+    height: 35px;
+  }
+}
